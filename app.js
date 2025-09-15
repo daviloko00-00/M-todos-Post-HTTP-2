@@ -18,13 +18,23 @@ app.post('/somatorio', (req, res) => {
 
         // Verifica se todos os valores são números
         if (!numeros.every(n => typeof n === 'number')) {
-            return res.status(400).send("Notas inválidas, por favor utilize apenas números");//validação
+
         }
 
-        // Soma dos valores
-        const somaNum = numeros.reduce((acumulador, num) => acumulador + num, 0); //// soma por todos os valores do array
+        // Verificação de valores
+        const somaNum = numeros.reduce((acumulador, num) => {
+            // Verifica se num é um número
+            if (typeof num === "number" && !isNaN(num)) {
+                return acumulador + num; // só soma se for número
+            } else {
+                return acumulador; // pula caso não seja número
+            }
+        }, 0);
 
-        return res.status(200).send(`A soma dos números é ${somaNum}`);
+        console.log(somaNum);
+
+
+        return res.status(200).send(`A soma dos números é ${somaNum}`);// resposta para o usuário 
 
     } catch (error) { // tratamento de erros do lado do servidor
         console.error(error);
