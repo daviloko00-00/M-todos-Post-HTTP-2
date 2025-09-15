@@ -17,10 +17,14 @@ app.post('/alunos/notas', (req, res) => {
         if (!isNaN(situacao.notas)) {
             return res.status(400).send("Notas Inválidas, por favor utiliza apenas números");
         }
-        let soma = 0
-        for (let i = 0; i<notas.length; i++){
-            soma += notas[i];
-        }
+        let soma = 0;
+        //tratamento para média e soma das notas
+        notas.forEach(nota => {
+            soma +=nota;
+        });
+        media = soma/notas.length;
+
+        return res.status()
         
         
     } catch (error) {// tratamento de erros do lado do servidor
