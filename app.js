@@ -49,4 +49,3 @@ app.post('/alunos/notas', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
-// Muito obrigado ao estranho aleatório que me ajudou.
